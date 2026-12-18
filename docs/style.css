@@ -378,3 +378,12 @@ button {
     }
 
 }
+
+/* GIF IMAGES */
+
+.gif-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
