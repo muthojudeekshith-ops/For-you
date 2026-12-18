@@ -1,0 +1,380 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #f9dce7;
+    color: #963b61;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.screen,
+.message-screen,
+.heart-screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    scroll-snap-align: start;
+    position: relative;
+}
+
+
+/* SCREEN 01 */
+
+.welcome {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at 20% 20%, #fff1f5, transparent 35%),
+        radial-gradient(circle at 80% 80%, #edb8cc, transparent 40%),
+        #f8dce7;
+}
+
+.glass-card {
+    width: min(90%, 480px);
+    padding: 55px 30px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.36);
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 15px 45px rgba(153, 75, 105, 0.12);
+
+    animation: appear 1s ease;
+}
+
+.small-heart {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.welcome-text {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.glass-card h1 {
+    font-size: clamp(30px, 6vw, 43px);
+    line-height: 1.3;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    padding: 15px 38px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: #c94f7d;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    box-shadow: 0 8px 20px rgba(201,79,125,0.25);
+
+    transition: 0.3s ease;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    background: #a93463;
+}
+
+.tiny-text {
+    margin-top: 24px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+
+/* SCREEN 02 */
+
+.scroll-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+
+    background:
+        radial-gradient(circle at 50% 20%, #fcecf2, transparent 40%),
+        #f4c5d7;
+}
+
+.scroll-content {
+    animation: appear 1.2s ease;
+}
+
+.little-label {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 30px;
+}
+
+.scroll-heading {
+    font-size: clamp(48px, 10vw, 100px);
+    line-height: 1.15;
+    color: #a72d61;
+    font-weight: 700;
+}
+
+.scroll-heading span {
+    display: block;
+    font-size: 0.65em;
+    margin-top: 15px;
+}
+
+.scroll-indicator {
+    margin-top: 80px;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.arrow {
+    font-size: 35px;
+    margin-top: 12px;
+    animation: bounce 1.5s infinite;
+}
+
+
+/* SCREEN 03 */
+
+.message-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px;
+
+    background: #fff0f4;
+}
+
+.content-card {
+    width: min(100%, 650px);
+    text-align: center;
+    padding: 25px;
+}
+
+.section-label {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.video-frame {
+    width: min(100%, 440px);
+    margin: auto;
+
+    overflow: hidden;
+    border-radius: 25px;
+
+    border: 7px solid white;
+
+    box-shadow: 0 12px 35px rgba(153, 75, 105, 0.16);
+}
+
+.gif-video {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.apology-message {
+    max-width: 530px;
+    margin: 35px auto;
+}
+
+.apology-message h2 {
+    font-size: clamp(30px, 6vw, 42px);
+    color: #ae3767;
+    margin-bottom: 20px;
+}
+
+.apology-message p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #805067;
+    white-space: pre-line;
+}
+
+.apology-message .ending-line {
+    margin-top: 20px;
+    color: #b43d70;
+    font-weight: bold;
+}
+
+.forgive-btn {
+    margin-top: 10px;
+}
+
+
+/* SCREEN 04 */
+
+.heart-screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+
+    background:
+        radial-gradient(circle at 20% 20%, #fff1f5, transparent 35%),
+        #f3c5d6;
+}
+
+.heart-screen.show {
+    display: flex;
+    animation: appear 1s ease;
+}
+
+.heart-card {
+    position: relative;
+    width: min(100%, 460px);
+
+    padding: 45px 25px;
+    text-align: center;
+
+    border-radius: 35px;
+
+    background: rgba(255,255,255,0.55);
+
+    border: 2px solid rgba(255,255,255,0.85);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 20px 55px rgba(153,75,105,0.18);
+}
+
+.heart-decoration {
+    font-size: 55px;
+    color: #dc6592;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart-card h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.heart-video-frame {
+    width: min(100%, 340px);
+    margin: auto;
+    border: 6px solid white;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.heart-message {
+    margin-top: 25px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.floating-heart {
+    position: absolute;
+    top: 15px;
+    right: 22px;
+    font-size: 28px;
+    animation: heartbeat 1.5s infinite;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .glass-card {
+        padding: 45px 23px;
+    }
+
+    .scroll-heading {
+        font-size: clamp(45px, 12vw, 65px);
+    }
+
+    .content-card {
+        padding: 10px;
+    }
+
+    .apology-message p {
+        font-size: 15px;
+    }
+
+    .heart-card {
+        padding: 35px 18px;
+    }
+
+}
+
+@media (min-width: 900px) {
+
+    .message-screen {
+        padding: 80px 30px;
+    }
+
+}
